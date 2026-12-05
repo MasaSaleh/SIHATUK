@@ -24,12 +24,14 @@
 
 - **بعد كل صفحة نخلّصها:** ذكّرني أرفعها على GitHub.
 - **الكود بدون كومنتات.**
-- **الهيكلة:** على أسلوب ملف «مرجع دورة الفلتر الشامل»، وخصوصاً هيكلة مشروع Bookia Store:
+- **الهيكلة:** على أسلوب ملف «مرجع دورة الفلتر الشامل».
+- **مشروع Bookia Store معلومة للاطلاع بس، مش قالب ننسخ منه.** صحتك مختلف وأضخم بكتير: فيه أدوار مستخدمين، ومراكز طبية (`centerId`)، وحجوزات واستشارات وفواتير وغيرها. فالهيكلة لازم تتصمم لتتحمل هالحجم، وما ننقل كود أو حلول من Bookia كما هي.
+- للمعلومة، هيكلة Bookia كانت:
   - `lib/core/api`: `api_endpoints.dart` و `dio_factory.dart` و `api_result.dart` (`Success` / `Failure`).
   - `lib/core/cubit` و `lib/core/error` (`ErrorHandler`) و `lib/core/helpers` (`CacheHelper`) و `lib/core/routing` (`AppRouter` و `AppRoutes`) و `lib/core/theme` و `lib/core/widgets`.
-  - `lib/features/<feature>/`: ملف الشاشة `*_screen.dart`، و `cubit/` (Cubit مع States من نوع sealed)، و `data/models/`، و `data/repo/`، و `widgets/`.
-  - الـ Repo بيرجّع `ApiResult`، وبيمسك الأخطاء بـ `ErrorHandler`.
-- **المكتبات:** نفس مكتبات Bookia Store بس: `dio` و `flutter_bloc` و `shared_preferences` و `pretty_dio_logger`. ما تضيف أي مكتبة جديدة إلا إذا طلبتها.
+  - `lib/features/<feature>/`: ملف الشاشة، و `cubit/` (Cubit مع States من نوع sealed)، و `data/models/`، و `data/repo/`، و `widgets/`.
+  - المكتبات: `dio` و `flutter_bloc` و `shared_preferences` و `pretty_dio_logger`.
+- **المكتبات بصحتك:** ما تضيف أي مكتبة، حتى لو كانت مستعملة ببوكيا، إلا لما أطلبها. إذا شاشة بتحتاج مكتبة، اقترحها واستنى موافقتي.
 
 ## الـ API
 
