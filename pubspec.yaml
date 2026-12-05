@@ -1,6 +1,6 @@
-name: sihatuk_theme
+name: sihatuk
 description: SIHATUK mobile app.
-version: 1.1.0
+version: 1.1.0+1
 publish_to: none
 
 environment:
