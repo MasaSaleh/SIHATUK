@@ -1,6 +1,9 @@
 # SIHATUK — مرجع تصميم الموبايل (Figma)
 
-المشروع هو تطبيق موبايل SIHATUK (Flutter).
+المشروع هو تطبيق **SIHATUK (صحتك)** للموبايل، مبني بـ Flutter. مشروع كبير ومهم، فالدقة أهم من السرعة.
+
+> **من Figma بناخد جزئية الموبايل بس.** شاشات الويب (Web) مش إلنا، ما بنفتحها ولا بناخد منها أي إشي.
+
 التصميم المعتمد موجود بملف Figma هاد، وهو بيلغي أي رابط Figma قديم:
 
 **https://www.figma.com/design/lYzN6j8KNBED9bvDs7KTwt/SIHATUK--Copy-?node-id=0-1**
@@ -16,6 +19,27 @@
 - إذا لاقيت فرق بين الكود والتصميم الحالي على Figma، احكيلي شو الفرق وعدّل الكود ليطابق التصميم.
 - إذا بعتلك رابط شاشة جديدة مش موجودة بالملف، اعتمدها كجزء من التصميم.
 - إذا الشاشة المطلوبة مش موجودة بنسخة الموبايل، اسألني قبل ما تصمم إشي من عندك.
+
+## طريقة الشغل
+
+- **بعد كل صفحة نخلّصها:** ذكّرني أرفعها على GitHub.
+- **الكود بدون كومنتات.**
+- **الهيكلة:** على أسلوب ملف «مرجع دورة الفلتر الشامل»، وخصوصاً هيكلة مشروع Bookia Store:
+  - `lib/core/api`: `api_endpoints.dart` و `dio_factory.dart` و `api_result.dart` (`Success` / `Failure`).
+  - `lib/core/cubit` و `lib/core/error` (`ErrorHandler`) و `lib/core/helpers` (`CacheHelper`) و `lib/core/routing` (`AppRouter` و `AppRoutes`) و `lib/core/theme` و `lib/core/widgets`.
+  - `lib/features/<feature>/`: ملف الشاشة `*_screen.dart`، و `cubit/` (Cubit مع States من نوع sealed)، و `data/models/`، و `data/repo/`، و `widgets/`.
+  - الـ Repo بيرجّع `ApiResult`، وبيمسك الأخطاء بـ `ErrorHandler`.
+- **المكتبات:** نفس مكتبات Bookia Store بس: `dio` و `flutter_bloc` و `shared_preferences` و `pretty_dio_logger`. ما تضيف أي مكتبة جديدة إلا إذا طلبتها.
+
+## الـ API
+
+- **Base URL:** https://sihatuk-api-tailscale.onrender.com/
+- **Swagger:** https://sihatuk-api-tailscale.onrender.com/
+- كل الـ endpoints والموديلات موجودة بملف «Sehatak API Reference» بالـ Context. **ارجع له قبل أي شاشة فيها داتا.**
+- التوكن بيتبعت بهيدر `Authorization: Bearer <token>`، ومعه refresh token.
+- معظم الروابط فيها `centerId`.
+- **كل الروابط بتنحط بـ `ApiEndpoints` بس**، مش جوّا الشاشات ولا الـ repos.
+- السيرفر على Render المجاني، وأول طلب ممكن ياخد دقيقة. فالـ timeout لازم يكون طويل (connect و receive حوالي 90 ثانية).
 
 ## الكود (GitHub)
 
