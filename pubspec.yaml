@@ -1,5 +1,5 @@
 name: sihatuk_theme
-description: SIHATUK mobile design system for Flutter - colors, typography, spacing, shadows, motion and ThemeData (light + dark).
+description: SIHATUK mobile app.
 version: 1.1.0
 publish_to: none
 
@@ -12,6 +12,8 @@ dependencies:
     sdk: flutter
 
 flutter:
+  uses-material-design: true
+
   fonts:
     - family: IBM Plex Sans
       fonts:

@@ -1,39 +1,30 @@
 # SIHATUK Theme
 
-نظام التصميم لتطبيق SIHATUK للموبايل على Flutter: الألوان (فاتح وغامق)، والخطوط، والمسافات، والظلال، والحركة، و`ThemeData` جاهز.
+تطبيق SIHATUK للموبايل (Flutter)، ومعه نظام التصميم: الألوان (فاتح وغامق)، والخطوط، والمسافات، والظلال، والحركة، و`ThemeData` جاهز.
 
 المرجع: `design/SIHATUK_Mobile_Design_System_1.pdf` (الإصدار 1.0، مع إضافات ألوان التفاعل 1.1).
 
-## الاستخدام بالتطبيق
+## التشغيل
 
-بـ `pubspec.yaml` تبع التطبيق:
+أول مرة بس (لإنشاء مجلدات android و ios):
 
-```yaml
-dependencies:
-  sihatuk_theme:
-    git:
-      url: https://github.com/MasaSaleh/SIHATUK.git
-      ref: main
+```
+flutter create --platforms=android,ios .
+flutter pub get
+flutter run
 ```
 
+`lib/main.dart` فيه شاشة مؤقتة بتعرض الثيم (الحقول، الأزرار، ألوان الحالات، الكارد، والوضع الغامق).
+
+## الاستخدام بالكود
+
 ```dart
-import 'package:sihatuk_theme/sihatuk_theme.dart';
-
-MaterialApp(
-  theme: AppTheme.light,
-  darkTheme: AppTheme.dark,
-  // ...
-);
-
-// جوّا أي Widget:
 final c = context.colors;      // c.primary, c.success, c.errorBg ...
 AppSpacing.pageGutter;         // 16
 AppRadius.cardAll;             // 16
 AppShadows.of(context).e2;     // ظل الـ dock
 AppTypography.pageHeadline;    // 22/28, 600
 ```
-
-الخطوط (IBM Plex Sans و IBM Plex Sans Arabic) موجودة جوّا الحزمة، فالتطبيق ما بيحتاج يضيفها.
 
 ## تعديل الألوان
 

@@ -3,14 +3,11 @@ import 'package:flutter/material.dart';
 /// SIHATUK Mobile Design System v1.0 — section 03.
 ///
 /// Fonts: IBM Plex Sans (English) and IBM Plex Sans Arabic (Arabic),
-/// weights 400 / 500 / 600 / 700. The font files ship with this package
-/// (assets/fonts, declared in its pubspec.yaml), so an app that depends on
-/// `sihatuk_theme` needs no font setup of its own.
+/// weights 400 / 500 / 600 / 700. Font files: assets/fonts, declared
+/// in pubspec.yaml under `flutter: fonts:` with these family names.
 abstract final class AppTypography {
-  /// Fonts bundled in a dependency are registered as `packages/<name>/<family>`.
-  static const String _pkg = 'packages/sihatuk_theme';
-  static const String fontFamily = '$_pkg/IBM Plex Sans';
-  static const String fontFamilyArabic = '$_pkg/IBM Plex Sans Arabic';
+  static const String fontFamily = 'IBM Plex Sans';
+  static const String fontFamilyArabic = 'IBM Plex Sans Arabic';
 
   static TextStyle _s(double size, double lineHeight, FontWeight weight) =>
       TextStyle(
